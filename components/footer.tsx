@@ -1,66 +1,70 @@
+// components/footer.tsx
 "use client";
-import { Instagram, Mail, MapPin, Phone, Heart } from "lucide-react";
+
+import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
+
+const SITE_NAME = "Dr. Maurício Gazotto";
+const TAGLINE = "Medicina • Experiência • Humanidade";
+
+const CONTACT_EMAIL = "contato@gazottogastro.com.br"; // ajuste se necessário
+const PHONE_DISPLAY = "(19) 99863-5230";
+const WHATSAPP_E164 = "5519998635230";
+const WHATSAPP_TEXT =
+  "Olá, Dr. Maurício! Vim pelo site e gostaria de falar sobre uma consulta.";
+
+const INSTAGRAM_URL = "https://www.instagram.com/gazottogastro/";
+
+const ADDRESS = "Rua Vital Brasil, 339";
+const CITY = "Americana, São Paulo";
+const ZIP = "13465-600";
+
+const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(
+  WHATSAPP_TEXT
+)}`;
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const whatsappUrl =
-    "https://wa.me/5583987524107?text=" +
-    encodeURIComponent("Olá! Vim pelo site e gostaria de conversar sobre meu caso no INSS.");
-
   return (
-    <footer className="relative overflow-hidden bg-rich-navy text-warm-cream py-16">
-      {/* Fundo decorativo (bem sutil) */}
-      <div className="absolute inset-0 pointer-events-none opacity-30">
-        <div className="absolute -top-24 -right-24 w-[520px] h-[520px] bg-sage-green/20 rounded-full blur-3xl" />
-        <div className="absolute -bottom-28 -left-28 w-[620px] h-[620px] bg-warm-terracotta/15 rounded-full blur-3xl" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
+    <footer className="relative overflow-hidden bg-[#0E2A45] text-white py-16">
+      {/* fundo sutil */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute inset-0 bg-gradient-to-b from-black/0 via-black/0 to-black/25" />
+        <div className="absolute inset-0 opacity-20 bg-noise mix-blend-overlay" />
+        <div className="absolute inset-0 bg-[radial-gradient(80%_60%_at_50%_30%,rgba(255,255,255,0.10),transparent_60%)]" />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="mx-auto max-w-6xl px-6 relative z-10">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* COLUNA 1: Logo e Sobre */}
+          {/* COLUNA 1 */}
           <div className="space-y-6">
-            <div className="space-y-4">
-              {/* Logo prata/transparente */}
-              <div className="relative w-48 h-30">
-                <Image
-                  src="/images/logo.png"
-                  alt="Logo Dra. Letícia Marinho"
-                  fill
-                  className="object-contain object-left"
-                  priority={false}
-                />
-              </div>
-
-              <div className="space-y-1">
-                <p className="font-serif text-xl text-warm-cream">
-                  Dra. Letícia Marinho
-                </p>
-                <p className="text-sm text-warm-cream/70 font-light">
-                  Advocacia Previdenciária
-                </p>
-              </div>
+            <div className="relative w-56 h-16">
+              <Image
+                src="/images/logo.png"
+                alt={`Logo ${SITE_NAME}`}
+                fill
+                className="object-contain object-left"
+              />
             </div>
 
-            <p className="text-warm-cream/70 leading-relaxed max-w-xs font-light">
-              Um trabalho técnico, mas feito com humanidade — para transformar a burocracia em proteção real
-              para você e sua família.
+            <div>
+              <p className="font-serif text-xl text-white">{SITE_NAME}</p>
+              <p className="text-sm text-white/70 font-light">{TAGLINE}</p>
+            </div>
+
+            <p className="text-white/70 leading-relaxed max-w-sm font-light">
+              Espaço autoral de reflexão clínica, prevenção e observações do
+              cotidiano médico — com mais de quatro décadas de prática na mesma cidade.
             </p>
 
-            <div className="flex items-center gap-2 text-warm-cream/70 text-sm">
-              <Heart className="w-4 h-4 text-warm-terracotta fill-warm-terracotta/30" />
-              <span className="italic font-serif">Cuidando do que é essencial</span>
-            </div>
-
-            {/* Redes Sociais */}
             <div className="flex gap-3 pt-2">
               <a
-                href="https://www.instagram.com/adv.leticia.marinho/"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-sage-green/20 hover:border-sage-green/40 transition-all duration-300 group"
+                className="w-11 h-11 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white/10 hover:border-white/20 transition-all duration-300 group"
                 aria-label="Instagram"
               >
                 <Instagram size={20} className="group-hover:scale-110 transition-transform" />
@@ -68,43 +72,43 @@ export function Footer() {
             </div>
           </div>
 
-          {/* COLUNA 2: Contato */}
+          {/* COLUNA 2: CONTATO */}
           <div className="space-y-6">
-            <h4 className="font-serif text-lg text-warm-cream mb-6 flex items-center gap-2">
-              Entre em Contato
-              <span className="h-px w-8 bg-sage-green/40 inline-block" />
+            <h4 className="font-serif text-lg text-white mb-6 flex items-center gap-2">
+              Contato
+              <span className="h-px w-8 bg-white/20 inline-block" />
             </h4>
 
-            <div className="space-y-5 text-warm-cream/80 text-sm">
+            <div className="space-y-5 text-white/80 text-sm">
               <a
-                href={whatsappUrl}
+                href={WHATSAPP_LINK}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3 hover:text-warm-cream transition-colors group"
+                className="flex items-center gap-3 hover:text-white transition-colors group"
               >
-                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sage-green/15 group-hover:border-sage-green/40 transition-all">
+                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 group-hover:border-white/20 transition-all">
                   <Phone size={16} />
                 </div>
                 <div>
-                  <p className="text-xs text-warm-cream/50 uppercase tracking-widest">
+                  <p className="text-xs text-white/50 uppercase tracking-widest">
                     WhatsApp / Telefone
                   </p>
-                  <p className="font-medium text-base">(83) 98752-4107</p>
+                  <p className="font-medium text-base">{PHONE_DISPLAY}</p>
                 </div>
               </a>
 
               <a
-                href="mailto:contato@leticiamarinhoadv.com.br"
-                className="flex items-center gap-3 hover:text-warm-cream transition-colors group"
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="flex items-center gap-3 hover:text-white transition-colors group"
               >
-                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-sage-green/15 group-hover:border-sage-green/40 transition-all">
+                <div className="w-10 h-10 rounded-lg bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/10 group-hover:border-white/20 transition-all">
                   <Mail size={16} />
                 </div>
                 <div>
-                  <p className="text-xs text-warm-cream/50 uppercase tracking-widest">
+                  <p className="text-xs text-white/50 uppercase tracking-widest">
                     E-mail
                   </p>
-                  <p className="font-medium">contato@leticiamarinhoadv.com.br</p>
+                  <p className="font-medium break-all">{CONTACT_EMAIL}</p>
                 </div>
               </a>
 
@@ -113,56 +117,57 @@ export function Footer() {
                   <MapPin size={16} />
                 </div>
                 <div>
-                  <p className="text-xs text-warm-cream/50 uppercase tracking-widest mb-1">
-                    Atuação
+                  <p className="text-xs text-white/50 uppercase tracking-widest mb-1">
+                    Endereço
                   </p>
                   <p className="leading-relaxed font-medium">
-                    Atendimento digital em <br />
-                    <span className="text-sage-green">todo o Brasil</span>
+                    {ADDRESS}
+                    <br />
+                    {CITY}
+                    <br />
+                    CEP {ZIP}
                   </p>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* COLUNA 3: Áreas */}
+          {/* COLUNA 3: NAVEGAÇÃO */}
           <div className="space-y-6">
-            <h4 className="font-serif text-lg text-warm-cream mb-6 flex items-center gap-2">
-              Áreas de Atuação
-              <span className="h-px w-8 bg-warm-terracotta/40 inline-block" />
+            <h4 className="font-serif text-lg text-white mb-6 flex items-center gap-2">
+              Navegação
+              <span className="h-px w-8 bg-white/20 inline-block" />
             </h4>
 
-            <ul className="space-y-3 text-warm-cream/70 text-sm">
+            <ul className="space-y-3 text-white/70 text-sm">
               {[
-                "Aposentadorias",
-                "Auxílio-Doença",
-                "Aposentadoria por Invalidez",
-                "BPC / LOAS",
-                "Pensão por Morte",
-                "Planejamento Previdenciário",
-              ].map((area, index) => (
-                <li key={index}>
-                  <span className="flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-warm-terracotta/70" />
-                    <span className="hover:text-warm-cream transition-colors">
-                      {area}
-                    </span>
-                  </span>
+                { label: "Início", href: "/" },
+                { label: "Sobre", href: "/sobre" },
+                { label: "Artigos", href: "/artigos" },
+                { label: "Livro", href: "/livro" },
+                { label: "Contato", href: "/contato" },
+              ].map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className="flex items-center gap-2 hover:text-white transition-colors"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-white/50" />
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
 
-            {/* Mini-observação (discreta) */}
-            <p className="pt-4 text-xs text-warm-cream/45 leading-relaxed">
-              Conteúdos informativos. Cada caso exige análise individual.
+            <p className="pt-4 text-xs text-white/50 leading-relaxed">
+              Conteúdos informativos e autorais. Não substituem avaliação médica individual.
             </p>
           </div>
         </div>
 
-        {/* Rodapé do Rodapé */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-warm-cream/50 font-light">
-          <p>© {currentYear} Dra. Letícia Marinho. Todos os direitos reservados.</p>
-          <p className="text-warm-cream/40">Advocacia Previdenciária • Atendimento digital</p>
+        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/50 font-light">
+          <p>© {currentYear} {SITE_NAME}. Todos os direitos reservados.</p>
+          <p className="text-white/40">{TAGLINE}</p>
         </div>
       </div>
     </footer>
