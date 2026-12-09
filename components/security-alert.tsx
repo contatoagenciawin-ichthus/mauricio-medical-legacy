@@ -53,34 +53,34 @@ export function SecurityAlert() {
           event.preventDefault();
           acknowledge();
         }}
-        className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-xl overflow-y-auto rounded-2xl border-2 border-red-700 bg-white p-0 text-[#0E2A45] shadow-2xl backdrop:bg-black/70"
+        className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-[28rem] overflow-y-auto rounded-2xl border-2 border-red-700 bg-white p-0 text-[#0E2A45] shadow-2xl backdrop:bg-black/70"
       >
-        <div className="bg-red-800 px-5 py-5 text-white sm:px-8">
-          <div className="flex items-center gap-3">
-            <AlertTriangle aria-hidden="true" className="size-8 shrink-0" />
-            <h2 id="security-alert-title" className="text-2xl font-bold leading-tight sm:text-3xl">
+        <div className="bg-red-800 px-4 py-3 text-white sm:px-6">
+          <div className="flex items-center gap-2">
+            <AlertTriangle aria-hidden="true" className="size-6 shrink-0" />
+            <h2 id="security-alert-title" className="text-xl font-bold leading-tight sm:text-2xl">
               Atenção: alerta de golpe!
             </h2>
           </div>
         </div>
-        <div className="space-y-5 px-5 py-6 text-lg leading-relaxed sm:px-8">
+        <div className="space-y-3 px-4 py-4 text-base leading-relaxed sm:px-6">
           <p id="security-alert-description">
             O WhatsApp do Dr. Maurício Gazotto mudou. Golpistas estão usando o número antigo (final 5230) para se passar pelo consultório.
           </p>
-          <div className="rounded-xl border-2 border-green-700 bg-green-50 px-3 py-4 text-center text-green-950">
+          <div className="rounded-xl border-2 border-green-700 bg-green-50 px-3 py-2.5 text-center text-green-950">
             <p className="font-bold">Novo WhatsApp oficial</p>
-            <p className="mt-1 text-2xl font-bold tabular-nums sm:text-3xl">{PHONE_DISPLAY}</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums">{PHONE_DISPLAY}</p>
           </div>
           <p className="font-bold text-red-800">
             Não responda ao número antigo. Não faça PIX, transferências ou pagamentos sem confirmar pelo novo número.
           </p>
           <p>Em caso de dúvida, fale conosco pelo botão abaixo.</p>
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-2">
             <a
               href={OFFICIAL_WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex min-h-14 items-center justify-center gap-2 rounded-xl bg-green-800 px-4 py-3 text-center font-bold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
+              className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-green-800 px-4 py-2.5 text-center font-bold text-white hover:bg-green-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-green-800"
             >
               <MessageCircle aria-hidden="true" className="size-6 shrink-0" />
               Abrir WhatsApp oficial
@@ -88,7 +88,7 @@ export function SecurityAlert() {
             <button
               type="button"
               onClick={acknowledge}
-              className="min-h-14 rounded-xl border-2 border-[#0E2A45] px-4 py-3 font-bold text-[#0E2A45] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E2A45]"
+              className="min-h-12 rounded-xl border-2 border-[#0E2A45] px-4 py-2.5 font-bold text-[#0E2A45] hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0E2A45]"
             >
               Entendi, continuar no site
             </button>
