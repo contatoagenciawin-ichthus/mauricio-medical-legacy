@@ -1,12 +1,11 @@
 // app/contato/page.tsx
+import { PHONE_DISPLAY, WHATSAPP_E164 } from "@/lib/contact";
 import Link from "next/link";
 import { Instagram, MapPin, Phone } from "lucide-react";
 
 export const dynamic = "force-static";
 
 const INSTAGRAM_URL = "https://www.instagram.com/gazottogastro/";
-const PHONE_DISPLAY = "(19) 99863-5230";
-const WHATSAPP_E164 = "5519998635230";
 const WHATSAPP_TEXT =
   "Olá, Dr. Maurício! Vim pelo site e gostaria de falar sobre uma consulta.";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(

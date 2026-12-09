@@ -1,10 +1,10 @@
 // components/navbar.tsx
 "use client";
 
+import { WHATSAPP_E164 } from "@/lib/contact";
 import Link from "next/link";
 import { MessageCircle } from "lucide-react";
 
-const WHATSAPP_E164 = "5519998635230";
 const WHATSAPP_TEXT =
   "Olá, Dr. Maurício! Vim pelo site e gostaria de falar sobre uma consulta.";
 const WHATSAPP_LINK = `https://wa.me/${WHATSAPP_E164}?text=${encodeURIComponent(

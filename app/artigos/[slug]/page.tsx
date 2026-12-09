@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, Calendar, Clock, MessageCircle } from "lucide-react";
 
 import { articles, getArticleBySlug } from "@/data/articles";
+import { WHATSAPP_E164 } from "@/lib/contact";
 
 // ✅ estático (bom pra Vercel)
 export const dynamic = "force-static";
@@ -52,7 +53,7 @@ export default async function ArticlePage({ params }: Props) {
   }
 
   const whatsappUrl =
-    "https://wa.me/5519998635230?text=" +
+    `https://wa.me/${WHATSAPP_E164}?text=` +
     encodeURIComponent(`Li o artigo "${post.title}" e gostaria de falar sobre uma consulta.`);
 
   // ✅ CSS local só para artigos

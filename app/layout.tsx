@@ -4,6 +4,7 @@ import "./globals.css";
 
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { SecurityAlert } from "@/components/security-alert";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -61,7 +62,10 @@ export default function RootLayout({
     >
       <body className="font-sans antialiased bg-white text-[#0E2A45]">
         <Navbar />
-        <div className="pt-20">{children}</div>
+        <div className="pt-20">
+          <SecurityAlert />
+          {children}
+        </div>
         <Footer />
       </body>
     </html>

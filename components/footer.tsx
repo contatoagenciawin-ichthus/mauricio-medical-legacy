@@ -1,6 +1,7 @@
 // components/footer.tsx
 "use client";
 
+import { PHONE_DISPLAY, WHATSAPP_E164 } from "@/lib/contact";
 import { Instagram, Mail, MapPin, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,8 +10,6 @@ const SITE_NAME = "Dr. Maurício Gazotto";
 const TAGLINE = "Medicina • Experiência • Humanidade";
 
 const CONTACT_EMAIL = "contato@gazottogastro.com.br"; // ajuste se necessário
-const PHONE_DISPLAY = "(19) 99863-5230";
-const WHATSAPP_E164 = "5519998635230";
 const WHATSAPP_TEXT =
   "Olá, Dr. Maurício! Vim pelo site e gostaria de falar sobre uma consulta.";
 
